@@ -326,6 +326,14 @@ end $$;
 create policy public_read on price_refs for select to anon, authenticated using (status = 'published');
 create policy public_read on settings for select to anon, authenticated using (key in ('season','exchange_rate','emergency'));
 
+-- Permisos explícitos (no dependen de «Grant API access to new tables automatically»).
+-- RLS sigue decidiendo qué filas ve o modifica cada rol.
+grant usage on schema public to anon, authenticated;
+grant select on zones, categories, sources, settings, guide_sections, price_refs, public_businesses, public_posts, slug_redirects to anon;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+revoke all on app_admin from anon, authenticated;
+grant execute on function is_admin() to anon, authenticated;
+
 -- ───────── Storage ─────────
 -- "media": originales y borradores (privado). "public-media": solo copias de medios publicados.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
