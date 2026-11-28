@@ -121,9 +121,9 @@ details > summary { cursor: pointer; }
 .band { background: var(--sea-tint); margin-top: 32px; padding-bottom: 24px; }
 .page { padding-block: 20px 48px; }
 .narrow-page { max-width: 720px; }
-.notice { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--sea); border-radius: 10px; padding: 14px 16px; }
-.notice.error { border-left-color: var(--danger); }
-.notice.ok { border-left-color: var(--ok); }
+.notice { background: var(--sea-tint); border: 1px solid #c9dde6; border-radius: 10px; padding: 14px 16px; }
+.notice.error { background: #fbeceb; border-color: #efc4c0; color: #6e1a12; }
+.notice.ok { background: #e6f4ea; border-color: #bfe0ca; }
 .error { color: var(--danger); }
 
 .tiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -271,7 +271,8 @@ blockquote { margin: 0 0 8px; font-style: italic; }
 .site-footer img { height: 84px; width: auto; margin-bottom: 8px; }
 .footer-links { list-style: none; padding: 0; margin: 0; columns: 2; }
 .footer-links li { margin-bottom: 8px; }
-.emergency { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 16px; border-top: 5px solid #c62828; }
+.emergency { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 16px; border: 1px solid #efc4c0; }
+.emergency h2 { color: #b71c1c; }
 .emergency h2 { margin-top: 0; font-size: 1.25rem; }
 .emergency ul { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; }
 .emergency a { color: var(--ink); font-size: 1.05rem; text-decoration: none; display: flex; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
@@ -301,7 +302,7 @@ body.admin { background: #f5f3ee; }
 .step { display: grid; gap: 4px; margin-bottom: 16px; }
 .step-nav { justify-content: space-between; }
 .i18n-field { margin-bottom: 10px; }
-.i18n-field details { margin: -4px 0 8px; padding-left: 10px; border-left: 3px solid var(--sea-tint); }
+.i18n-field details { margin: -4px 0 8px; padding: 6px 10px; background: var(--sea-tint); border-radius: 8px; }
 .cat-group { margin-bottom: 10px; }
 .item-card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
 .item-card > summary { min-height: 32px; }
