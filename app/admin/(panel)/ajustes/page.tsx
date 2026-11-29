@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { sb } from '@/lib/db-browser';
 import { seasonActive } from '@/lib/core';
 import { refreshSite } from '../../actions';
-import { errText, Field, useDirty, useNotice, useUnsavedGuard } from '@/components/admin/kit';
+import { callAction, errText, Field, useDirty, useNotice, useUnsavedGuard } from '@/components/admin/kit';
 
 type S = Record<string, any>;
 
@@ -31,7 +31,7 @@ export default function Settings() {
     const rows = Object.entries(s!).map(([key, value]) => ({ key, value }));
     const { error } = await sb().from('settings').upsert(rows);
     if (error) return n.err(errText(error));
-    await refreshSite();
+    await callAction(refreshSite);
     setOrig(JSON.stringify(s));
     n.ok('Ajustes guardados. La portada se actualiza en pocos minutos, sin volver a desplegar.');
   }

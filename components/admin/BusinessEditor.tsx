@@ -5,7 +5,7 @@ import { sb } from '@/lib/db-browser';
 import { slugify } from '@/lib/core';
 import { DICTS, LOCALES, LOCALE_NAMES, SECTIONS, type I18n, type Section } from '@/lib/i18n';
 import { deleteBusiness, publishBusiness, setBusinessStatus } from '@/app/admin/actions';
-import { errText, todayManagua, Field, hasUnsaved, I18nInput, MediaManager, Uploader, useDirty, useNotice, useUnsavedGuard } from './kit';
+import { callAction, errText, todayManagua, Field, hasUnsaved, I18nInput, MediaManager, Uploader, useDirty, useNotice, useUnsavedGuard } from './kit';
 
 const es = DICTS.es;
 const STEPS = ['Datos básicos', 'Servicios', 'Oferta', 'Imágenes y videos', 'Reseñas', 'Traducciones y SEO', 'Vista previa y publicación'];
@@ -80,7 +80,7 @@ export default function BusinessEditor({ id }: { id: string }) {
     if (ask && !confirm(ask)) return;
     if (hasUnsaved() && !confirm('Hay cambios sin guardar que no se incluirán. ¿Continuar?')) return;
     start(async () => {
-      const r = await fn();
+      const r: any = await callAction(fn);
       if (r?.ok === false) n.err(r.error);
       else { if (r?.message) n.ok(r.message); await load(); router.refresh(); }
     });

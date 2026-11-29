@@ -5,7 +5,7 @@ import { sb } from '@/lib/db-browser';
 import { slugify } from '@/lib/core';
 import { DICTS, LOCALES, LOCALE_NAMES } from '@/lib/i18n';
 import { deletePost, publishPost, setPostStatus } from '@/app/admin/actions';
-import { errText, Field, hasUnsaved, I18nInput, MediaManager, MediaPicker, useDirty, useNotice, useUnsavedGuard } from './kit';
+import { callAction, errText, Field, hasUnsaved, I18nInput, MediaManager, MediaPicker, useDirty, useNotice, useUnsavedGuard } from './kit';
 
 const STATUS: Record<string, string> = { draft: 'Borrador', published: 'Publicado', retired: 'Retirado', archived: 'Archivado' };
 const toLocal = (iso: string | null) => (iso ? new Date(new Date(iso).getTime() - 6 * 3600_000).toISOString().slice(0, 16) : ''); // America/Managua
@@ -60,7 +60,7 @@ export default function PostEditor({ id }: { id: string }) {
   const act = (fn: () => Promise<any>, ask?: string) => {
     if (ask && !confirm(ask)) return;
     if (hasUnsaved() && !confirm('Hay cambios sin guardar que no se incluirán. ¿Continuar?')) return;
-    start(async () => { const r = await fn(); if (r?.ok === false) n.err(r.error); else { n.ok(r?.message ?? 'Listo'); await load(); } });
+    start(async () => { const r: any = await callAction(fn); if (r?.ok === false) n.err(r.error); else { n.ok(r?.message ?? 'Listo'); await load(); } });
   };
 
   return (

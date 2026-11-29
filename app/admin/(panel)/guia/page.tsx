@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { sb } from '@/lib/db-browser';
 import { slugify } from '@/lib/core';
 import { refreshSite } from '../../actions';
-import { errText, Field, I18nInput, useDirty, useNotice, useUnsavedGuard } from '@/components/admin/kit';
+import { callAction, errText, Field, I18nInput, useDirty, useNotice, useUnsavedGuard } from '@/components/admin/kit';
 
 /** Textos del destino y zonas: se publican al guardar (contenido editorial, no fichas). */
 export default function GuideAdmin() {
@@ -24,7 +24,7 @@ export default function GuideAdmin() {
     if (!name?.trim()) return;
     const { error } = await sb().from('zones').insert({ key: slugify(name), name: { es: name.trim() }, sort: zones.length + 1 });
     if (error) return n.err(errText(error));
-    await refreshSite();
+    await callAction(refreshSite);
     load();
   }
   return (
@@ -51,7 +51,7 @@ function Row({ table, row, title, onSaved }: { table: 'guide_sections' | 'zones'
     const { key, updated_at, ...f } = r;
     const { error } = await sb().from(table).update(f).eq('key', key);
     if (error) return n.err(errText(error));
-    const res = await refreshSite();
+    const res = await callAction(refreshSite);
     n.ok(res.ok ? 'Guardado y publicado.' : 'Guardado; no se pudo refrescar la caché.');
     onSaved();
   }

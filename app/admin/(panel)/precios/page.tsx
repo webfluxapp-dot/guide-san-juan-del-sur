@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { sb } from '@/lib/db-browser';
 import { refreshSite } from '../../actions';
-import { errText, todayManagua, Field, I18nInput, useDirty, useNotice, useUnsavedGuard } from '@/components/admin/kit';
+import { callAction, errText, todayManagua, Field, I18nInput, useDirty, useNotice, useUnsavedGuard } from '@/components/admin/kit';
 
 const REVIEW_DAYS = 90;
 const old = (d?: string | null) => !d || Date.now() - Date.parse(d) > REVIEW_DAYS * 86_400_000;
@@ -74,7 +74,7 @@ function RefRow({ row, sources, onSaved }: { row: any; sources: any[]; onSaved: 
     const { id, ...f } = r;
     const { error } = await sb().from('price_refs').update(f).eq('id', id);
     if (error) return n.err(errText(error));
-    await refreshSite();
+    await callAction(refreshSite);
     n.ok('Guardado y publicado.');
     onSaved();
   }

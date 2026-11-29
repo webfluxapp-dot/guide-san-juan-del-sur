@@ -60,6 +60,16 @@ export function useNotice() {
 /** Fecha de hoy en America/Managua (UTC-6, sin horario de verano). */
 export const todayManagua = () => new Date(Date.now() - 6 * 3_600_000).toISOString().slice(0, 10);
 
+/** Llama una acción de servidor; si el sitio se redesplegó con la página abierta, pide recargar en vez de romperla. */
+export async function callAction<T>(fn: () => Promise<T>): Promise<T | { ok: false; error: string }> {
+  try {
+    return await fn();
+  } catch (e: any) {
+    const stale = /Server Action|failed-to-find|not found on the server/i.test(String(e?.message));
+    return { ok: false, error: stale ? 'El panel se actualizó mientras estaba abierto. Recargá la página (tus cambios guardados no se pierden) y volvé a intentar.' : errText(e) };
+  }
+}
+
 export const errText = (e: any) => (e?.message?.includes('JWT') || e?.code === 'PGRST301' ? 'Tu sesión venció: recargá e ingresá de nuevo.' : e?.message ?? String(e));
 
 // ───────── Subida de medios ─────────
