@@ -4,6 +4,18 @@ Guía web multilingüe (es · en · fr · de · it · pt) de negocios de San Jua
 
 Desarrollada por Webflux Soluciones Digitales · Jezer Balladares
 
+## Entornos actuales
+
+| Qué | Dónde |
+|---|---|
+| Sitio público | https://guide-san-juan-del-sur.netlify.app (redirige a `/es`, `/en`, …) |
+| Panel | https://guide-san-juan-del-sur.netlify.app/admin (único administrador: la cuenta creada en Supabase Auth) |
+| Código | https://github.com/webfluxapp-dot/guide-san-juan-del-sur (rama `main`; cada push despliega) |
+| Base de datos | Supabase, proyecto `guide-san-juan-del-sur` (`xnxjehnfklcbtprubugi`), región Américas |
+| Hosting | Netlify, proyecto `guide-san-juan-del-sur` |
+
+> Este proyecto de Supabase es el de **producción**. Para desarrollo creá otro proyecto y usá sus variables en `.env.local`.
+
 ## Tecnología
 
 - **Next.js 15** (App Router, TypeScript, renderizado en servidor e ISR) — páginas públicas con HTML completo desde la primera respuesta.
@@ -59,7 +71,7 @@ No se usa la clave `service_role`: el panel trabaja con la sesión del administr
 
 ## Configurar Supabase (una vez por proyecto)
 
-1. **SQL Editor** → pegá y ejecutá `supabase/migrations/0001_schema.sql`.
+1. **SQL Editor** → pegá y ejecutá `supabase/migrations/0001_schema.sql`. Si Supabase avisa «Potential issue detected… without enabling RLS», elegí «Run and enable RLS»: la migración ya activa RLS en todas las tablas (el aviso no detecta el bloque `do $$`).
 2. **SQL Editor** → pegá y ejecutá `supabase/seed.sql`.
 3. **Authentication → Sign In / Providers → Email**: dejá Email habilitado y **desactivá «Allow new users to sign up»** (sin registro público).
 4. **Authentication → Users → Add user → Create new user**: correo del propietario y una contraseña fuerte (la escribe el propietario; marcá «Auto Confirm User»).
@@ -135,3 +147,23 @@ Todas las consultas comerciales van a Guide: `+505 5767 3585` (`https://wa.me/50
 - «Hotel de prueba (borrador)» y «Restaurante de prueba (borrador)» son fichas técnicas marcadas como prueba: no se pueden publicar.
 - Fotos de destino en `public/img/` (bahía, mirador, surf, tortuga, costa). Se usan solo como fotos del destino, nunca como foto de un negocio.
 - **Una de las fotos entregadas (vista de la bahía con la marca de agua «AdobeStock_288191623») no se usó**: es una imagen de stock sin licencia. Si se adquiere la licencia, puede agregarse.
+
+## Resultados de las pruebas de aceptación (28/11/2026, en producción)
+
+Probado en https://guide-san-juan-del-sur.netlify.app con la cuenta de administrador real. Las fichas de prueba quedaron **retiradas y marcadas como prueba**.
+
+| # | Prueba | Resultado |
+|---|---|---|
+| 1 | Crear hotel con habitación (US$55/noche), 2 fotos, video con póster, reseña manual 5★; vista previa; publicar; editar a US$60 (el público siguió viendo 55 hasta «Publicar cambios»); retirar (404) | ✅ Persistencia comprobada tras recargar. Datos cargados en vista de escritorio; pantallas revisadas a 375 y 360 px |
+| 2 | Buscar restaurante por zona (Maderas), leer menú HTML por categorías (US$12 y C$239 → aprox. US$6.53), «Consultar este plato» | ✅ Mensaje con plato + negocio + URL hacia wa.me/50557673585; al no abrirse WhatsApp aparece «Copiar número / mensaje»; filtros conservados al volver |
+| 3 | «Incorporá mi servicio» desde Restaurantes con «Cafetería Ñandú», «(2º piso)» | ✅ Categoría preseleccionada; tildes, Ñ, paréntesis y º codificados |
+| 4 | Visitante anónimo vía API: leer borradores, reseñas (evidencia), `app_admin`; insertar/editar; listar bucket privado; subir; registrarse | ✅ Todo rechazado (42501 / 401 / signup_disabled). Original privado → 400; copia pública solo mientras está publicado |
+| 5 | Nota creada desde la ficha del hotel, publicada en ES y EN; enlaces hotel↔nota; selector de idioma conserva la entidad; título, canonical, `lang` y cuerpo correctos en el HTML inicial | ✅ |
+| 6 | Filtros vacíos («Sin coincidencias» + «Limpiar filtros»), precio ausente («Consultar precio»), 404 real, archivo falso rechazado por contenido, borrado de archivo en uso bloqueado, vencimiento de la campaña (portada vuelve a la versión costera sin redeploy), 360 px sin desborde horizontal, noindex en filtros/búsqueda, hreflang solo de versiones publicadas | ✅ |
+| 7 | `next build` local y despliegue en Netlify | ✅ |
+
+Fallos encontrados durante las pruebas y corregidos: tarjeta de oferta que se cerraba al renombrar; falso «Sin guardar» tras guardar; doble portada al subir varias fotos juntas; fecha por defecto en UTC; aviso para recargar si el sitio se redesplegó con el panel abierto; **portada 404 tras revalidar en Netlify** (se quitó `dynamicParams = false`).
+
+**No probado en vivo:** el correo real de recuperación de contraseña (no se envió para no generar correos al propietario; la ruta y las URLs de retorno están configuradas), una segunda cuenta autenticada no administradora (el registro está desactivado; las políticas exigen `is_admin()` y el login rechaza cuentas fuera de `app_admin`), lectores de pantalla y prueba manual con teclado completo.
+
+**Pendiente del propietario:** fotos reales con permiso para cada negocio, revisar las traducciones antes de marcarlas como publicadas, dominio propio y Search Console (pasos arriba), decidir si el repositorio de GitHub debe ser privado (hoy figura como público; no contiene secretos).
