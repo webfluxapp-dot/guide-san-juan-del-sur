@@ -37,7 +37,7 @@ export default function BusinessView({ b, l, rate, nearby = [], posts = [], prev
   };
 
   return (
-    <article className="wrap page business">
+    <article className="wrap page business" data-chat-business={b.name}>
       {!preview && <Crumbs siteUrl={SITE_URL} items={[{ name: d.nav.home, href: path(l) }, { name: d.nav[mainSection], href: path(l, mainSection) }, { name: b.name, href: path(l, 'business', slug) }]} />}
       {ld && !preview && <JsonLd data={ld} />}
       <header className="biz-head">

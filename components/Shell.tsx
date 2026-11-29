@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { CONTACT, waLink } from '@/lib/core';
 import { attempt, getSettings, getSources } from '@/lib/data';
 import { LOCALES, LOCALE_NAMES, dict, path, SECTIONS, type Locale } from '@/lib/i18n';
-import { EmergencyCard, Icon } from './ui';
+import { EmergencyCard } from './ui';
+import ChatAgenda from './ChatAgenda';
 
 export type Alternates = Partial<Record<Locale, string>>;
 
@@ -70,10 +71,7 @@ export default async function Shell({ locale, alternates, children }: { locale: 
         <p className="signature">Desarrollada por Webflux Soluciones Digitales · Jezer Balladares</p>
       </footer>
 
-      <a className="wa-float" href={waLink(d.msg.general)} target="_blank" rel="noopener" aria-label={d.contact.floating}>
-        <Icon name="wa" />
-        <span>{d.contact.consult}</span>
-      </a>
+      <ChatAgenda locale={locale} />
     </>
   );
 }
