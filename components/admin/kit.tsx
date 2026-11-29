@@ -303,8 +303,11 @@ export function MediaManager({ entityType, entityId, kinds = ['image', 'video'],
   const signed = useSigned([...(links ?? []).map((l) => thumbPath(l.media)), ...Object.values(posters).map(thumbPath)].filter(Boolean));
 
   const link = async (m: any) => {
-    const sort = (links ?? []).reduce((s, l) => Math.max(s, l.sort), 0) + 1;
-    const isCover = m.kind === 'image' && !(links ?? []).some((l) => l.is_cover);
+    // Se lee la base (no el estado) porque varias cargas seguidas vinculan antes de que el estado se actualice.
+    const { data: cur, error: e0 } = await sb().from('media_links').select('sort,is_cover').eq('entity_type', entityType).eq('entity_id', entityId);
+    if (e0) return n.err(errText(e0));
+    const sort = (cur ?? []).reduce((s, l) => Math.max(s, l.sort), 0) + 1;
+    const isCover = m.kind === 'image' && !(cur ?? []).some((l) => l.is_cover);
     const { error } = await sb().from('media_links').insert({ media_id: m.id, entity_type: entityType, entity_id: entityId, sort, is_cover: isCover });
     if (error) return n.err(errText(error));
     await load();
