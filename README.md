@@ -167,3 +167,12 @@ Fallos encontrados durante las pruebas y corregidos: tarjeta de oferta que se ce
 **No probado en vivo:** el correo real de recuperación de contraseña (no se envió para no generar correos al propietario; la ruta y las URLs de retorno están configuradas), una segunda cuenta autenticada no administradora (el registro está desactivado; las políticas exigen `is_admin()` y el login rechaza cuentas fuera de `app_admin`), lectores de pantalla y prueba manual con teclado completo.
 
 **Pendiente del propietario:** fotos reales con permiso para cada negocio, revisar las traducciones antes de marcarlas como publicadas, dominio propio y Search Console (pasos arriba), decidir si el repositorio de GitHub debe ser privado (hoy figura como público; no contiene secretos).
+
+## Asistente de reservas (botón «Agendar»)
+
+Botón flotante en todas las páginas públicas, en los 6 idiomas (`components/ChatAgenda.tsx`). Guía al visitante paso a paso: tipo (hospedaje, mesa, experiencia u otra cita) → negocio (en una ficha ofrece primero ese negocio; si no sabe, pide recomendaciones) → fecha o fechas de llegada/salida (no permite fechas pasadas ni salida antes de la llegada) → hora → personas → nombre → notas. Al final arma un mensaje ordenado y lo abre en WhatsApp hacia la central +505 5767 3585, con opción de copiarlo.
+
+- Es una **solicitud**, no una reserva confirmada: el asistente lo dice explícitamente y Guide confirma la disponibilidad con el negocio.
+- No guarda datos personales en la base ni usa servicios de IA de pago: no hay claves ni costos extra.
+- Probado en vivo el 28/11/2026 (escritorio y 375 px): flujo completo, validación de fechas y mensaje con tildes y «Ñ» codificados.
+- Se desactivó la insignia «Powered by Netlify» (Netlify → Project configuration → General) porque tapaba el botón.
