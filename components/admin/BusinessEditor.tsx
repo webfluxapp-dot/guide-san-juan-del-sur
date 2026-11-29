@@ -371,6 +371,7 @@ function MenuCatChip({ c, onChanged }: { c: any; onChanged: () => void }) {
 function ItemCard({ item, kind, menuCats, onChanged }: { item: any; kind: string; menuCats: any[]; onChanged: () => void }) {
   const [it, setIt] = useState(item);
   const [startOpen] = useState(item.name.es === 'Nuevo'); // fijo: no cerrar la tarjeta al renombrar
+  useEffect(() => setIt(item), [item]); // tras guardar, la versión de la base pasa a ser la referencia
   const dirty = JSON.stringify(it) !== JSON.stringify(item);
   useDirty('item-' + item.id, dirty);
   const n = useNotice();
@@ -470,6 +471,7 @@ function ReviewsEditor({ businessId }: { businessId: string }) {
 function ReviewCard({ r: orig, onChanged }: { r: any; onChanged: () => void }) {
   const [r, setR] = useState(orig);
   const [startOpen] = useState(!orig.body);
+  useEffect(() => setR(orig), [orig]);
   const dirty = JSON.stringify(r) !== JSON.stringify(orig);
   useDirty('review-' + orig.id, dirty);
   const n = useNotice();
