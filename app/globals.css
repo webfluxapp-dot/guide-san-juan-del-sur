@@ -94,7 +94,7 @@ details > summary { cursor: pointer; }
 .hero { background: linear-gradient(var(--sea-deep) 0 60%, var(--sand) 60%); }
 @media (max-width: 760px) {
   /* Móvil: recorte que conserva el Cristo y buscador debajo de la foto */
-  .hero-img { height: auto; aspect-ratio: 4 / 3.4; object-position: 44% 50%; }
+  .hero-img { height: auto; aspect-ratio: 4 / 4.6; object-position: 9% 50%; } /* Cristo visible, sin el nombre que trae la foto */
   .hero-card { margin-top: 0; border-radius: 0 0 var(--radius) var(--radius); box-shadow: none; max-width: none; }
   .hero .wrap { width: 100%; }
   .hero { background: var(--paper); }
