@@ -370,6 +370,7 @@ function MenuCatChip({ c, onChanged }: { c: any; onChanged: () => void }) {
 
 function ItemCard({ item, kind, menuCats, onChanged }: { item: any; kind: string; menuCats: any[]; onChanged: () => void }) {
   const [it, setIt] = useState(item);
+  const [startOpen] = useState(item.name.es === 'Nuevo'); // fijo: no cerrar la tarjeta al renombrar
   const dirty = JSON.stringify(it) !== JSON.stringify(item);
   useDirty('item-' + item.id, dirty);
   const n = useNotice();
@@ -394,7 +395,7 @@ function ItemCard({ item, kind, menuCats, onChanged }: { item: any; kind: string
     onChanged();
   }
   return (
-    <details className="item-card" open={it.name.es === 'Nuevo'}>
+    <details className="item-card" open={startOpen || undefined}>
       <summary><strong>{it.name.es}</strong> {it.price != null && it.price !== '' && <span className="muted">· {it.currency} {it.price}</span>} {!it.available && <span className="badge">No disponible</span>} {dirty && <span className="badge warn">Sin guardar</span>}</summary>
       <I18nInput label="Nombre" required value={it.name} onChange={(v) => set('name', v)} />
       <I18nInput label="Descripción" multiline rows={2} value={it.description} onChange={(v) => set('description', v)} />
@@ -468,6 +469,7 @@ function ReviewsEditor({ businessId }: { businessId: string }) {
 
 function ReviewCard({ r: orig, onChanged }: { r: any; onChanged: () => void }) {
   const [r, setR] = useState(orig);
+  const [startOpen] = useState(!orig.body);
   const dirty = JSON.stringify(r) !== JSON.stringify(orig);
   useDirty('review-' + orig.id, dirty);
   const n = useNotice();
@@ -482,7 +484,7 @@ function ReviewCard({ r: orig, onChanged }: { r: any; onChanged: () => void }) {
     onChanged();
   }
   return (
-    <details className="item-card" open={!orig.body}>
+    <details className="item-card" open={startOpen || undefined}>
       <summary><strong>{r.author_display || 'Nueva reseña'}</strong> · {r.status === 'published' ? 'Publicada' : 'Borrador'} {dirty && <span className="badge warn">Sin guardar</span>}</summary>
       <Field label="Texto *"><textarea rows={3} value={r.body} onChange={(e) => set('body', e.target.value)} /></Field>
       <div className="row-wrap">
