@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { sb } from '@/lib/db-browser';
 import { refreshSite } from '../../actions';
-import { errText, Field, I18nInput, useDirty, useNotice, useUnsavedGuard } from '@/components/admin/kit';
+import { errText, todayManagua, Field, I18nInput, useDirty, useNotice, useUnsavedGuard } from '@/components/admin/kit';
 
 const REVIEW_DAYS = 90;
 const old = (d?: string | null) => !d || Date.now() - Date.parse(d) > REVIEW_DAYS * 86_400_000;
@@ -28,7 +28,7 @@ export default function Prices() {
   }, []);
   useEffect(() => { load(); }, [load]);
   async function add() {
-    const { error } = await sb().from('price_refs').insert({ label: { es: 'Nueva referencia' }, provider: '', reviewed_on: new Date().toISOString().slice(0, 10), status: 'retired', sort: (refs?.length ?? 0) + 1 });
+    const { error } = await sb().from('price_refs').insert({ label: { es: 'Nueva referencia' }, provider: '', reviewed_on: todayManagua(), status: 'retired', sort: (refs?.length ?? 0) + 1 });
     if (error) return n.err(errText(error));
     load();
   }
@@ -36,7 +36,7 @@ export default function Prices() {
     const label = prompt('Nombre de la fuente:');
     const url = label && prompt('URL de la fuente (https://…):');
     if (!label || !url?.startsWith('http')) return;
-    const { error } = await sb().from('sources').insert({ id: label.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40), topic: label, label, url, checked_on: new Date().toISOString().slice(0, 10) });
+    const { error } = await sb().from('sources').insert({ id: label.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40), topic: label, label, url, checked_on: todayManagua() });
     if (error) return n.err(errText(error));
     load();
   }

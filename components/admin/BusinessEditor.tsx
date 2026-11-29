@@ -5,7 +5,7 @@ import { sb } from '@/lib/db-browser';
 import { slugify } from '@/lib/core';
 import { DICTS, LOCALES, LOCALE_NAMES, SECTIONS, type I18n, type Section } from '@/lib/i18n';
 import { deleteBusiness, publishBusiness, setBusinessStatus } from '@/app/admin/actions';
-import { errText, Field, hasUnsaved, I18nInput, MediaManager, Uploader, useDirty, useNotice, useUnsavedGuard } from './kit';
+import { errText, todayManagua, Field, hasUnsaved, I18nInput, MediaManager, Uploader, useDirty, useNotice, useUnsavedGuard } from './kit';
 
 const es = DICTS.es;
 const STEPS = ['Datos básicos', 'Servicios', 'Oferta', 'Imágenes y videos', 'Reseñas', 'Traducciones y SEO', 'Vista previa y publicación'];
@@ -451,7 +451,7 @@ function ReviewsEditor({ businessId }: { businessId: string }) {
   }, [businessId]);
   useEffect(() => { load(); }, [load]);
   async function add() {
-    const { error } = await sb().from('reviews').insert({ business_id: businessId, body: '', review_date: new Date().toISOString().slice(0, 10), author_display: '', provenance: '' });
+    const { error } = await sb().from('reviews').insert({ business_id: businessId, body: '', review_date: todayManagua(), author_display: '', provenance: '' });
     if (error) return n.err(errText(error));
     load();
   }

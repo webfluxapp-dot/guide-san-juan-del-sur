@@ -57,6 +57,9 @@ export function useNotice() {
   return { el, ok: (text: string) => setN({ kind: 'ok', text }), err: (text: string) => setN({ kind: 'error', text }), clear: () => setN(null) };
 }
 
+/** Fecha de hoy en America/Managua (UTC-6, sin horario de verano). */
+export const todayManagua = () => new Date(Date.now() - 6 * 3_600_000).toISOString().slice(0, 10);
+
 export const errText = (e: any) => (e?.message?.includes('JWT') || e?.code === 'PGRST301' ? 'Tu sesión venció: recargá e ingresá de nuevo.' : e?.message ?? String(e));
 
 // ───────── Subida de medios ─────────
