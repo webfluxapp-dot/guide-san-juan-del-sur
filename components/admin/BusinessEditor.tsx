@@ -140,6 +140,7 @@ export default function BusinessEditor({ id }: { id: string }) {
           </div>
           <Field label="Enlace al mapa"><input type="url" value={b.map_url ?? ''} onChange={(e) => set('map_url', e.target.value || null)} placeholder="https://maps.google.com/…" /></Field>
           <Field label="Sitio oficial"><input type="url" value={b.website ?? ''} onChange={(e) => set('website', e.target.value || null)} /></Field>
+          <Field label="WhatsApp del negocio para reservas" hint="Solo números con código de país, ej. 50589996899. Las solicitudes del asistente «Agendar» desde esta ficha llegan a este número."><input inputMode="numeric" value={b.details.whatsapp ?? ''} onChange={(e) => setDetail('whatsapp', e.target.value.replace(/\D/g, '') || undefined)} /></Field>
           <Field label="Logo (enlace https a la imagen)" hint="Se muestra junto al nombre. Usá el logo oficial del negocio."><input type="url" value={b.details.logo ?? ''} onChange={(e) => setDetail('logo', e.target.value || undefined)} /></Field>
           {(['instagram', 'facebook', 'tiktok'] as const).map((k) => (
             <Field key={k} label={k[0].toUpperCase() + k.slice(1)}><input type="url" placeholder="https://" value={b.details.social?.[k] ?? ''} onChange={(e) => setDetail('social', { ...(b.details.social ?? {}), [k]: e.target.value || undefined })} /></Field>

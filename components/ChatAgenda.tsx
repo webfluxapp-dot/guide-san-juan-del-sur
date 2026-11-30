@@ -45,7 +45,7 @@ export default function ChatAgenda({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>('kind');
   const [d, setD] = useState<Data>({});
-  const [here, setHere] = useState<{ name: string; url: string } | null>(null);
+  const [here, setHere] = useState<{ name: string; url: string; wa?: string } | null>(null);
   const [draft, setDraft] = useState({ a: '', b: '' });
   const [err, setErr] = useState('');
   const [copied, setCopied] = useState(false);
@@ -57,7 +57,7 @@ export default function ChatAgenda({ locale }: { locale: Locale }) {
     if (!open) return;
     // En una ficha, el negocio actual se ofrece primero.
     const el = document.querySelector<HTMLElement>('[data-chat-business]');
-    setHere(el ? { name: el.dataset.chatBusiness!, url: location.href.split('?')[0] } : null);
+    setHere(el ? { name: el.dataset.chatBusiness!, url: location.href.split('?')[0], wa: el.dataset.chatWa } : null);
     panel.current?.querySelector<HTMLElement>('button, input, textarea')?.focus();
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); launcher.current?.focus(); } };
     window.addEventListener('keydown', esc);
@@ -165,7 +165,7 @@ export default function ChatAgenda({ locale }: { locale: Locale }) {
             )}
             {step === 'done' && (
               <div className="chat-done">
-                <a className="btn btn-wa" href={waLink(msg)} target="_blank" rel="noopener">{s.send}</a>
+                <a className="btn btn-wa" href={waLink(msg, here && !d.anyBiz && d.business === here.name ? here.wa : undefined)} target="_blank" rel="noopener">{s.send}</a>
                 <p className="small">{s.note}</p>
                 <div className="chat-chips">
                   <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(`${CONTACT.display}\n\n${msg}`); setCopied(true); } catch { setCopied(false); } }}>{copied ? s.copied : s.copy}</button>

@@ -31,3 +31,9 @@ test('Normalización y slugs', () => {
   assert.equal(normalize('Café Ñandú'), 'cafe nandu');
   assert.equal(slugify('  Hotel Playa Maderas & Café '), 'hotel-playa-maderas-cafe');
 });
+
+test('waLink manda al negocio solo si el número es válido', () => {
+  assert.ok(waLink('hola', '50589996899').startsWith('https://wa.me/50589996899?text='));
+  assert.ok(waLink('hola', '12ab').startsWith('https://wa.me/50557673585?text='));
+  assert.ok(waLink('hola').startsWith('https://wa.me/50557673585?text='));
+});

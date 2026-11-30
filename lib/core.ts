@@ -8,7 +8,8 @@ export const CONTACT = {
 } as const;
 
 /** Enlace de WhatsApp con el mensaje codificado (espacios, saltos, tildes, signos). */
-export const waLink = (message: string) => `${CONTACT.wa}?text=${encodeURIComponent(message)}`;
+/** Con `to` (solo dígitos, con código de país) va al WhatsApp de ese negocio; sin él, a la central. */
+export const waLink = (message: string, to?: string) => `${to && /^\d{8,15}$/.test(to) ? `https://wa.me/${to}` : CONTACT.wa}?text=${encodeURIComponent(message)}`;
 
 export type Season = { enabled: boolean; start: string; end: string };
 /** America/Managua es UTC-6 todo el año (sin horario de verano). La fecha de fin incluye todo ese día. */
