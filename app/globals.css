@@ -443,3 +443,14 @@ body.admin { background: #f5f3ee; }
 .carousel-slide img { max-height: 540px; }
 .biz2 .badge.new { position: static; }
 .hl-chips li { background: var(--sea-tint); color: var(--sea-deep); border: 0; font-weight: 600; padding: 8px 14px; }
+
+/* Carrusel: dos fotos a la vez en computadora para no estirar fotos chicas; una en celular. */
+@media (min-width: 701px) {
+  .carousel { background: var(--sand); }
+  .carousel-track { gap: 6px; }
+  .carousel-slide { flex: 0 0 calc(50% - 3px); }
+  .carousel-slide img { aspect-ratio: auto; height: 440px; max-height: none; }
+}
+.biz2 .biz-main > section { scroll-margin-top: 90px; }
+.biz2 h2 { font-size: 1.35rem; }
+.biz2 .biz-lead p { margin-top: 0; }

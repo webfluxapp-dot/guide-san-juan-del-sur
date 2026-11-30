@@ -80,7 +80,7 @@ export default function BusinessView({ b, l, rate, nearby = [], posts = [], prev
         <Carousel label={x.photos} prev={x.prev} next={x.next}>
           {photos.map((m, i) => (
             <figure key={m.id}>
-              <MediaImg m={m} locale={l} sizes="(max-width: 900px) 100vw, 1100px" eager={i < 2} />
+              <MediaImg m={m} locale={l} sizes="(max-width: 700px) 100vw, 560px" eager={i < 2} />
               {t(m.caption) && <figcaption>{t(m.caption)}</figcaption>}
             </figure>
           ))}

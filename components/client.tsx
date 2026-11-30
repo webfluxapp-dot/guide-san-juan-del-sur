@@ -111,11 +111,12 @@ export function Carousel({ children, label, prev, next }: { children: React.Reac
   useEffect(() => {
     const el = track.current;
     if (!el) return;
-    const on = () => setI(Math.round(el.scrollLeft / el.clientWidth));
+    const on = () => setI(Math.round(el.scrollLeft / ((el.firstElementChild as HTMLElement)?.offsetWidth || el.clientWidth)));
     el.addEventListener('scroll', on, { passive: true });
     return () => el.removeEventListener('scroll', on);
   }, []);
-  const go = (n: number) => track.current?.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, n)) * track.current.clientWidth, behavior: 'smooth' });
+  // Desplaza por ancho de foto (en computadora se ven dos a la vez).
+  const go = (n: number) => { const el = track.current; if (!el) return; const w = (el.firstElementChild as HTMLElement)?.offsetWidth || el.clientWidth; el.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, n)) * w, behavior: 'smooth' }); };
   return (
     <div className="carousel" role="region" aria-roledescription="carousel" aria-label={label}>
       <div className="carousel-track" ref={track} tabIndex={0}>
