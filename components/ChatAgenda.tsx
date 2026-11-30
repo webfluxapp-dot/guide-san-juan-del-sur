@@ -63,6 +63,12 @@ export default function ChatAgenda({ locale }: { locale: Locale }) {
     window.addEventListener('keydown', esc);
     return () => window.removeEventListener('keydown', esc);
   }, [open]);
+  // Botones «Agendar» de las fichas abren este mismo asistente.
+  useEffect(() => {
+    const openIt = () => setOpen(true);
+    window.addEventListener('guide:agenda', openIt);
+    return () => window.removeEventListener('guide:agenda', openIt);
+  }, []);
   useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight, behavior: 'smooth' }); }, [step, open]);
 
   const go = (patch: Partial<Data>, next: Step) => { setD((x) => ({ ...x, ...patch })); setErr(''); setDraft({ a: '', b: '' }); setStep(next); };

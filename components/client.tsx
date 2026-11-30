@@ -1,5 +1,5 @@
 'use client';
-import { useId, useMemo, useState } from 'react';
+import { Children, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { CONTACT, waLink } from '@/lib/core';
 import { dict, fill, type Locale } from '@/lib/i18n';
 
@@ -101,4 +101,41 @@ export function JoinForm({ locale, categories, zones, initialCategory }: { local
       <p className="small">{d.join.note}</p>
     </form>
   );
+}
+
+/** Carrusel deslizable de fotos (scroll-snap nativo) con flechas y puntos. */
+export function Carousel({ children, label, prev, next }: { children: React.ReactNode; label: string; prev: string; next: string }) {
+  const slides = Children.toArray(children);
+  const track = useRef<HTMLDivElement>(null);
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const on = () => setI(Math.round(el.scrollLeft / el.clientWidth));
+    el.addEventListener('scroll', on, { passive: true });
+    return () => el.removeEventListener('scroll', on);
+  }, []);
+  const go = (n: number) => track.current?.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, n)) * track.current.clientWidth, behavior: 'smooth' });
+  return (
+    <div className="carousel" role="region" aria-roledescription="carousel" aria-label={label}>
+      <div className="carousel-track" ref={track} tabIndex={0}>
+        {slides.map((s, k) => <div key={k} className="carousel-slide" aria-label={`${k + 1} / ${slides.length}`}>{s}</div>)}
+      </div>
+      {slides.length > 1 && (
+        <>
+          <button type="button" className="carousel-btn prev" onClick={() => go(i - 1)} disabled={i === 0} aria-label={prev}>‹</button>
+          <button type="button" className="carousel-btn next" onClick={() => go(i + 1)} disabled={i === slides.length - 1} aria-label={next}>›</button>
+          <div className="carousel-dots">
+            {slides.map((_, k) => <button key={k} type="button" aria-label={`${k + 1} / ${slides.length}`} aria-current={k === i} onClick={() => go(k)} />)}
+          </div>
+          <span className="carousel-count">{i + 1} / {slides.length}</span>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Abre el asistente de reservas (ChatAgenda) desde cualquier botón. */
+export function AgendaButton({ label }: { label: string }) {
+  return <button type="button" className="btn btn-sea btn-agenda" onClick={() => window.dispatchEvent(new Event('guide:agenda'))}>{label}</button>;
 }

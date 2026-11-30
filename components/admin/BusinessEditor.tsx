@@ -140,6 +140,14 @@ export default function BusinessEditor({ id }: { id: string }) {
           </div>
           <Field label="Enlace al mapa"><input type="url" value={b.map_url ?? ''} onChange={(e) => set('map_url', e.target.value || null)} placeholder="https://maps.google.com/…" /></Field>
           <Field label="Sitio oficial"><input type="url" value={b.website ?? ''} onChange={(e) => set('website', e.target.value || null)} /></Field>
+          <Field label="Logo (enlace https a la imagen)" hint="Se muestra junto al nombre. Usá el logo oficial del negocio."><input type="url" value={b.details.logo ?? ''} onChange={(e) => setDetail('logo', e.target.value || undefined)} /></Field>
+          {(['instagram', 'facebook', 'tiktok'] as const).map((k) => (
+            <Field key={k} label={k[0].toUpperCase() + k.slice(1)}><input type="url" placeholder="https://" value={b.details.social?.[k] ?? ''} onChange={(e) => setDetail('social', { ...(b.details.social ?? {}), [k]: e.target.value || undefined })} /></Field>
+          ))}
+          <div className="row-wrap">
+            <Field label="Calificación en Google (ej. 4.5)" hint="Solo la real, copiada de la ficha de Google Maps."><input type="number" step="0.1" min="1" max="5" value={b.details.google?.rating ?? ''} onChange={(e) => setDetail('google', { ...(b.details.google ?? {}), rating: e.target.value ? Number(e.target.value) : undefined })} /></Field>
+            <Field label="Cantidad de reseñas en Google"><input type="number" min="0" value={b.details.google?.count ?? ''} onChange={(e) => setDetail('google', { ...(b.details.google ?? {}), count: e.target.value ? Number(e.target.value) : undefined })} /></Field>
+          </div>
           <label className="check"><input type="checkbox" checked={b.is_test} onChange={(e) => set('is_test', e.target.checked)} /> Ficha de prueba (no se puede publicar)</label>
         </section>
       )}

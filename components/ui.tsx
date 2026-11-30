@@ -34,7 +34,7 @@ export function DestImg({ base, alt, sizes = '100vw', className, priority }: { b
   );
 }
 
-export function MediaImg({ m, locale, sizes = '(max-width: 700px) 100vw, 50vw', className }: { m: MediaSnap; locale: Locale; sizes?: string; className?: string }) {
+export function MediaImg({ m, locale, sizes = '(max-width: 700px) 100vw, 50vw', className, eager }: { m: MediaSnap; locale: Locale; sizes?: string; className?: string; eager?: boolean }) {
   const entries = Object.entries(m.src).filter(([k]) => /^\d+$/.test(k)).sort((a, b) => Number(a[0]) - Number(b[0]));
   if (!entries.length) return null;
   return (
@@ -46,7 +46,7 @@ export function MediaImg({ m, locale, sizes = '(max-width: 700px) 100vw, 50vw', 
       width={m.w ?? 1600}
       height={m.h ?? 1067}
       alt={tr(m.alt, locale) || tr(m.alt, 'es')}
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
       decoding="async"
     />
   );
