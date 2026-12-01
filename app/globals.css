@@ -33,8 +33,8 @@ a { color: var(--sea); text-underline-offset: 3px; }
 a:hover { color: var(--sea-deep); }
 :focus-visible { outline: 3px solid var(--sun-deep); outline-offset: 2px; border-radius: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: 8px; top: -60px; background: var(--sun); color: var(--ink); padding: 10px 14px; z-index: 100; border-radius: 8px; font-weight: 600; }
-.skip:focus { top: 8px; }
+.skip { position: fixed; left: 8px; top: 8px; transform: translateY(-200%); background: var(--sun); color: var(--ink); padding: 10px 14px; z-index: 100; border-radius: 8px; font-weight: 600; }
+.skip:focus-visible { transform: none; }
 .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
 .small { font-size: .875rem; }
 .muted { color: var(--muted); }
@@ -137,7 +137,7 @@ details > summary { cursor: pointer; }
 .card-link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
 .card-link:hover h3 { color: var(--sea); text-decoration: underline; }
 .card-media { position: relative; aspect-ratio: 3 / 2; background: var(--sea-tint); }
-.card-media img { width: 100%; height: 100%; object-fit: cover; }
+.card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .card-ph { display: grid; place-items: center; height: 100%; color: var(--sea); }
 .card-ph .icon { width: 48px; height: 48px; opacity: .55; }
 .card-body { padding: 14px 16px 18px; }
