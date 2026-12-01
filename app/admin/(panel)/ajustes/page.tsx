@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import { sb } from '@/lib/db-browser';
 import { seasonActive } from '@/lib/core';
 import { refreshSite } from '../../actions';
-import { callAction, errText, Field, useDirty, useNotice, useUnsavedGuard } from '@/components/admin/kit';
+import { callAction, errText, Field, I18nInput, useDirty, useNotice, useUnsavedGuard } from '@/components/admin/kit';
+import type { I18n } from '@/lib/i18n';
 
 type S = Record<string, any>;
 
@@ -76,6 +77,44 @@ export default function Settings() {
           <Field label="Subtítulos (KB)"><input type="number" min={10} value={s.upload_limits?.captions_kb ?? 500} onChange={(e) => set('upload_limits', 'captions_kb', Number(e.target.value))} /></Field>
         </div>
       </fieldset>
+      <Categories />
     </div>
+  );
+}
+
+const SECTIONS = { hotels: 'Hoteles', restaurants: 'Restaurantes', recreation: 'Recreación y experiencias', shops: 'Tiendas' } as const;
+
+/** Alta de categorías nuevas (por ejemplo «Transporte»). Las existentes no se tocan aquí. */
+function Categories() {
+  const n = useNotice();
+  const [cats, setCats] = useState<{ key: string; section: string; sort: number; name: I18n }[]>([]);
+  const [key, setKey] = useState('');
+  const [section, setSection] = useState('recreation');
+  const [name, setName] = useState<I18n>({});
+  const load = () => sb().from('categories').select('key,section,sort,name').order('section').order('sort').then(({ data }) => setCats(data ?? []));
+  useEffect(() => { load(); }, []);
+  async function add() {
+    const k = key.trim().toLowerCase();
+    if (!/^[a-z0-9-]{2,40}$/.test(k)) return n.err('La clave va en minúsculas, sin espacios ni tildes (ej. transporte).');
+    if (!name.es?.trim()) return n.err('Falta el nombre en español.');
+    const sort = 1 + Math.max(0, ...cats.filter((c) => c.section === section).map((c) => c.sort));
+    const { error } = await sb().from('categories').insert({ key: k, section, sort, name });
+    if (error) return n.err(errText(error));
+    await callAction(refreshSite);
+    setKey(''); setName({}); load();
+    n.ok('Categoría creada. Ya aparece al editar un negocio.');
+  }
+  return (
+    <fieldset>
+      <legend>Categorías</legend>
+      {n.el}
+      <p className="small muted">{cats.map((c) => `${c.name.es} (${SECTIONS[c.section as keyof typeof SECTIONS] ?? c.section})`).join(' · ')}</p>
+      <div className="row-wrap">
+        <Field label="Clave"><input value={key} onChange={(e) => setKey(e.target.value)} placeholder="transporte" /></Field>
+        <Field label="Sección"><select value={section} onChange={(e) => setSection(e.target.value)}>{Object.entries(SECTIONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
+      </div>
+      <I18nInput label="Nombre" value={name} onChange={setName} />
+      <button type="button" className="btn" onClick={add}>Agregar categoría</button>
+    </fieldset>
   );
 }
