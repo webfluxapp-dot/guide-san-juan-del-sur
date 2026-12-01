@@ -248,7 +248,7 @@ legend { font-weight: 700; padding: 0 6px; }
 .reviews li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; }
 blockquote { margin: 0 0 8px; font-style: italic; }
 .rating { font-weight: 700; }
-.video video { width: 100%; border-radius: 10px; background: #000; }
+.video video { display: block; width: auto; max-width: 100%; height: auto; max-height: min(80vh, 720px); margin: 0 auto; border-radius: 10px; background: #000; } /* videos verticales no ocupan más que la pantalla */
 .prose { max-width: 72ch; }
 
 /* ───── Guía ───── */
