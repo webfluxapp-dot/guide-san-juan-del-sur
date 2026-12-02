@@ -135,7 +135,7 @@ export default function BusinessView({ b, l, rate, nearby = [], posts = [], prev
                 <ul className="chips hl-chips">{list.slice(0, 12).map((i) => <li key={i.id}>{t(i.name)}</li>)}</ul>
               ) : (
               <ul className={k === 'dish' ? 'hl-menu' : 'hl-cards'}>
-                {list.slice(0, k === 'dish' ? 10 : 8).map((i) => {
+                {list.slice(0, k === 'dish' ? 10 : k === 'experience' ? 24 : 8).map((i) => {
                   const img = i.media.find((m) => m.kind === 'image');
                   return (
                     <li key={i.id}>
