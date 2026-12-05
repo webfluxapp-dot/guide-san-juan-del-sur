@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { CONTACT, waLink } from '@/lib/core';
 import { attempt, getSettings, getSources } from '@/lib/data';
-import { LOCALES, LOCALE_NAMES, dict, path, SECTIONS, type Locale } from '@/lib/i18n';
+import { FEED, LOCALES, LOCALE_NAMES, dict, path, SECTIONS, type Locale } from '@/lib/i18n';
 import { EmergencyCard } from './ui';
 import ChatAgenda from './ChatAgenda';
 
@@ -11,7 +11,7 @@ export default async function Shell({ locale, alternates, children }: { locale: 
   const d = dict(locale);
   const [settings, sources] = await Promise.all([attempt(getSettings), attempt(getSources)]);
   const emergency = settings.data?.emergency ?? { police: '118', ambulance: '128', source_id: 'state-dept', checked_on: '2026-11-28' };
-  const nav = [...SECTIONS.map((s) => ({ href: path(locale, s), label: d.nav[s] })), { href: path(locale, 'zones'), label: d.nav.zones }, { href: path(locale, 'guide'), label: d.nav.guide }, { href: path(locale, 'articles'), label: d.nav.articles }];
+  const nav = [...SECTIONS.map((s) => ({ href: path(locale, s), label: d.nav[s] })), { href: path(locale, 'zones'), label: d.nav.zones }, { href: path(locale, 'guide'), label: d.nav.guide }, { href: path(locale, 'reels'), label: FEED[locale].reels }, { href: path(locale, 'news'), label: FEED[locale].news }, { href: path(locale, 'articles'), label: d.nav.articles }];
 
   return (
     <>

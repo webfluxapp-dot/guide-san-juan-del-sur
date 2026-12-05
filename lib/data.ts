@@ -2,7 +2,7 @@
 import { cache } from 'react';
 import { publicDb } from './db';
 import { normalize, type Season } from './core';
-import type { Locale, Section } from './i18n';
+import { path, tr, type Locale, type Section } from './i18n';
 import type { Category, GuideSection, PriceRef, PublicBusinessRow, PublicPostRow, Source, Zone } from './types';
 
 const ok = <T>(r: { data: T | null; error: unknown }): T => {
@@ -92,6 +92,38 @@ export async function getPost(locale: Locale, slug: string) {
     if (target) return { redirect: target };
   }
   return null;
+}
+
+export type Reel = {
+  id: string; src: string; poster: string | null; w: number | null; h: number | null; captions: { src: string; lang: string } | null;
+  title: string; sub: string; text: string; href: string; business: string | null; social: [string, string][];
+};
+
+/** Reels: todos los videos publicados (fichas, sus ítems y publicaciones), del más reciente al más antiguo. */
+export async function listReels(l: Locale): Promise<Reel[]> {
+  const db = publicDb();
+  const [biz, posts] = await Promise.all([
+    db.from('public_businesses').select('id,slugs,data,first_published_at').order('first_published_at', { ascending: false }),
+    db.from('public_posts').select('id,slugs,locales,data,published_on').order('published_on', { ascending: false }),
+  ]);
+  const out: Reel[] = [];
+  const https = (u?: string) => (typeof u === 'string' && /^https:\/\//.test(u) ? u : null);
+  for (const r of (ok(biz)) as Pick<PublicBusinessRow, 'id' | 'slugs' | 'data'>[]) {
+    const b = r.data;
+    const vids = [...b.media, ...b.items.flatMap((i) => i.media)].filter((m) => m.kind === 'video' && m.src?.file);
+    const social = (['instagram', 'facebook', 'tiktok'] as const).map((k) => [k, https(b.details?.social?.[k])] as [string, string | null]).filter((x): x is [string, string] => !!x[1]);
+    const sub = [tr(b.categories[0]?.name, l) || tr(b.categories[0]?.name, 'es'), b.zone ? tr(b.zone.name, l) || tr(b.zone.name, 'es') : ''].filter(Boolean).join(' · ');
+    for (const m of vids) out.push({ id: m.id, src: m.src.file, poster: m.poster ?? null, w: m.w ?? null, h: m.h ?? null, captions: m.captions ?? null,
+      title: b.name, sub, text: tr(m.caption, l) || tr(b.summary, l) || tr(b.summary, 'es'), href: path(l, 'business', r.slugs[l] ?? r.slugs.es!), business: b.name, social });
+  }
+  for (const r of (ok(posts)) as Pick<PublicPostRow, 'id' | 'slugs' | 'locales' | 'data'>[]) {
+    const p = r.data, loc = r.locales.includes(l) ? l : 'es';
+    for (const m of p.media.filter((m) => m.kind === 'video' && m.src?.file))
+      out.push({ id: m.id, src: m.src.file, poster: m.poster ?? null, w: m.w ?? null, h: m.h ?? null, captions: m.captions ?? null,
+        title: tr(p.title, loc), sub: '', text: tr(m.caption, l) || tr(p.description, loc), href: path(l, 'articles', r.slugs[loc]!), business: null, social: [] });
+  }
+  const seen = new Set<string>();
+  return out.filter((x) => !seen.has(x.id) && seen.add(x.id));
 }
 
 /** Ejecuta una lectura y separa «falló la conexión» de «sin datos». */

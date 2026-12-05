@@ -3,6 +3,7 @@ import { AgendaButton, Carousel, ContactButton } from './client';
 import { BusinessCard, Crumbs, isNew, JsonLd, MediaImg, MediaVideo, Paragraphs, Price } from './ui';
 import { PostCard } from './views';
 import { SITE_URL } from '@/lib/db';
+import { SOCIAL_ICONS } from '@/lib/icons';
 import { dict, fill, fmtDate, path, tr, type Locale } from '@/lib/i18n';
 import type { BusinessSnap, ItemSnap, MediaSnap, PublicBusinessRow, PublicPostRow } from '@/lib/types';
 
@@ -19,9 +20,7 @@ const TXT = {
 } as const;
 
 const ICONS: Record<string, string> = {
-  instagram: 'M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1C5.3 20 4 18.7 3.9 16c-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1z',
-  facebook: 'M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z',
-  tiktok: 'M16.6 3h-3v12.2a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.7 5.7 0 1 0 4.8 5.6V9a7 7 0 0 0 4 1.3V7.2a4 4 0 0 1-4-4.2z',
+  ...SOCIAL_ICONS,
   website: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm6.9 8h-3a14 14 0 0 0-1.2-5.2A7 7 0 0 1 18.9 11zM12 5c.9 1.2 1.7 3.4 1.9 6h-3.8C10.3 8.4 11.1 6.2 12 5zM9.3 5.8A14 14 0 0 0 8.1 11h-3a7 7 0 0 1 4.2-5.2zM5.1 13h3a14 14 0 0 0 1.2 5.2A7 7 0 0 1 5.1 13zm6.9 6c-.9-1.2-1.7-3.4-1.9-6h3.8c-.2 2.6-1 4.8-1.9 6zm2.7-.8a14 14 0 0 0 1.2-5.2h3a7 7 0 0 1-4.2 5.2z',
 };
 const Icon = ({ k }: { k: string }) => <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={ICONS[k]} /></svg>;

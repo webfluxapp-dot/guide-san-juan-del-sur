@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const l of only) { const p = f(l); if (p) out.push({ url: SITE_URL + p, lastModified, alternates }); }
   };
   add((l) => path(l));
-  for (const k of ['hotels', 'restaurants', 'recreation', 'shops', 'zones', 'guide', 'articles', 'join'] as SegKey[]) add((l) => path(l, k));
+  for (const k of ['hotels', 'restaurants', 'recreation', 'shops', 'zones', 'guide', 'articles', 'news', 'reels', 'join'] as SegKey[]) add((l) => path(l, k));
   try {
     const db = publicDb();
     const [z, b, p] = await Promise.all([

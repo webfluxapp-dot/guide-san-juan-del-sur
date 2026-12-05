@@ -454,3 +454,40 @@ body.admin { background: #f5f3ee; }
 .biz2 .biz-main > section { scroll-margin-top: 90px; }
 .biz2 h2 { font-size: 1.35rem; }
 .biz2 .biz-lead p { margin-top: 0; }
+
+/* ───────── Reels: un video vertical por pantalla, con WhatsApp en lugar de «me gusta» ───────── */
+.reels-page { background: #06141c; color: #fff; }
+.reels-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-block: 14px 10px; }
+.reels-head h1 { margin: 0; color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.reels-head p { margin: 0; color: #b9d2dc; font-size: .95rem; }
+.reels { height: calc(100dvh - 130px); overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; outline: none; }
+.reels::-webkit-scrollbar { display: none; }
+.reels:focus-visible { box-shadow: inset 0 0 0 3px var(--sun); }
+.reel { position: relative; height: 100%; max-width: 480px; margin: 0 auto; scroll-snap-align: start; scroll-snap-stop: always; background: #000; overflow: hidden; }
+.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.reel::after { content: ''; position: absolute; inset: auto 0 0; height: 55%; background: linear-gradient(transparent, rgb(0 0 0 / 82%)); pointer-events: none; }
+.reel-play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 0; background: rgb(0 0 0 / 45%); color: #fff; font-size: 34px; z-index: 2; cursor: pointer; }
+.reel-rail { position: absolute; right: 12px; bottom: 190px; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.reel-wa { display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; text-decoration: none; font-size: .75rem; font-weight: 700; text-shadow: 0 1px 6px rgb(0 0 0 / 60%); }
+.reel-wa svg { width: 58px; height: 58px; padding: 12px; border-radius: 50%; background: #25d366; box-shadow: 0 6px 18px rgb(0 0 0 / 35%); }
+.reel-wa:hover, .reel-wa:focus-visible { color: #fff; }
+.reel-wa:hover svg { background: #1ebe5b; }
+.reel-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgb(0 0 0 / 45%); color: #fff; cursor: pointer; }
+.reel-icon:hover { background: rgb(0 0 0 / 65%); color: #fff; }
+.reel-info { position: absolute; left: 0; right: 76px; bottom: 0; z-index: 3; padding: 0 16px 18px; }
+.reel-info h2 { margin: 0; font-size: 1.3rem; line-height: 1.2; }
+.reel-info h2 a { color: #fff; text-decoration: none; }
+.reel-info h2 a:hover { text-decoration: underline; }
+.reel-sub { margin: 2px 0 0; color: var(--sun); font-weight: 600; font-size: .9rem; }
+.reel-text { margin: 6px 0 0; color: #e8f1f4; font-size: .92rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.reel-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.reel-actions .btn-wa { width: auto; flex: 1 1 auto; }
+.reel-actions .btn-wa svg { width: 20px; height: 20px; }
+.btn-ghost-light { background: rgb(255 255 255 / 14%); color: #fff; border-color: rgb(255 255 255 / 55%); }
+.btn-ghost-light:hover { background: rgb(255 255 255 / 24%); color: #fff; }
+.reels-empty { margin: 0 auto; max-width: 640px; }
+.reels-page .notice { color: var(--ink); }
+/* El botón flotante de Agendar taparía los controles del reel. */
+body:has(.reels-page) .chat-launcher { display: none; }
+@media (max-width: 1240px) and (min-width: 1021px) { .site-header .nav-desktop ul { flex-wrap: nowrap; gap: 0; } .site-header .nav-desktop a { padding-inline: 6px; font-size: .9rem; } }
+@media (max-width: 640px) { .reels-head { padding-block: 10px 8px; } .reels-head p { display: none; } .reels { height: calc(100dvh - 124px); } }

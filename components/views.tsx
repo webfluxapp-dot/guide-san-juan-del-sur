@@ -2,9 +2,10 @@ import Link from 'next/link';
 import { JoinForm } from './client';
 import { BusinessCard, Crumbs, DestImg, EmergencyCard, MediaImg, Paragraphs, PriceModule } from './ui';
 import { normalize } from '@/lib/core';
-import { attempt, getCategories, getGuide, getPriceRefs, getSettings, getSources, getZones, listBusinesses, listPosts } from '@/lib/data';
+import { attempt, getCategories, getGuide, getPriceRefs, getSettings, getSources, getZones, listBusinesses, listPosts, listReels } from '@/lib/data';
+import Reels from './Reels';
 import { publicDb, SITE_URL } from '@/lib/db';
-import { dict, fill, fmtDate, path, SECTIONS, tr, type Locale, type Section } from '@/lib/i18n';
+import { dict, FEED, fill, fmtDate, path, SECTIONS, tr, type Locale, type Section } from '@/lib/i18n';
 import type { PublicPostRow } from '@/lib/types';
 
 export type SP = Record<string, string | string[] | undefined>;
@@ -236,6 +237,37 @@ export async function ArticlesView({ l }: { l: Locale }) {
           ) : !events.data?.length && <p className="notice">{d.ui.noBusinessesYet}</p>}
         </>
       )}
+    </div>
+  );
+}
+
+// ───────── Novedades: noticias y eventos ─────────
+export async function NewsView({ l }: { l: Locale }) {
+  const d = dict(l), t = FEED[l];
+  const posts = await attempt(() => listPosts());
+  const now = Date.now();
+  const list = (posts.data ?? []).filter((p) => p.kind === 'news' || (p.kind === 'event' && (!p.event_end || Date.parse(p.event_end) >= now)));
+  return (
+    <div className="wrap page">
+      <Crumbs siteUrl={SITE_URL} items={[home(l), { name: t.news, href: path(l, 'news') }]} />
+      <h1>{t.news}</h1>
+      {posts.error ? <ConnError l={l} retry={path(l, 'news')} /> : list.length ? (
+        <div className="grid">{list.map((p) => <PostCard key={p.id} p={p} l={l} />)}</div>
+      ) : (
+        <p className="notice">{t.newsEmpty} <Link href={path(l, 'reels')}>{t.reels} →</Link></p>
+      )}
+    </div>
+  );
+}
+
+// ───────── Reels ─────────
+export async function ReelsView({ l }: { l: Locale }) {
+  const t = FEED[l];
+  const reels = await attempt(() => listReels(l));
+  return (
+    <div className="reels-page">
+      <div className="wrap reels-head"><h1>{t.reels}</h1><p>{t.reelsIntro}</p></div>
+      {reels.error ? <div className="wrap"><ConnError l={l} retry={path(l, 'reels')} /></div> : <Reels reels={reels.data} l={l} siteUrl={SITE_URL} />}
     </div>
   );
 }
